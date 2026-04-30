@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Blackjack Game{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Blackjack Game</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h3>Dealer</h3>
+            <p><strong>Cards:</strong> {{ dealer_hand.cards_json }}</p>
+            <p><strong>Total:</strong> {{ dealer_hand.total }}</p>
+        </div>
+        <div class="col-md-6">
+            <h3>Player</h3>
+            <p><strong>Cards:</strong> {{ player_hand.cards_json }}</p>
+            <p><strong>Total:</strong> {{ player_hand.total }}</p>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <p><strong>Game Status:</strong> {{ game.status }}</p>
+    </div>
+
+    {% if game.status == "in_progress" %}
+    <div class="mt-4">
+        <form method="post" action="{% url 'hit' game.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Hit</button>
+        </form>
+        <form method="post" action="{% url 'stand' game.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Stand</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{% url 'new_game' %}" class="btn btn-secondary">New Game</a>
+        <a href="{% url 'home' %}" class="btn btn-light">Home</a>
+    </div>
+</div>
+{% endblock %}
